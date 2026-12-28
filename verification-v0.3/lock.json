@@ -1,0 +1,28 @@
+{
+  "commit": "4b0b4e960f459d46bcc702df65fcda065cba602f",
+  "pkgs": {
+    "mathlib": "c27054354a5b5b5c99b64672e14ffaab7d8ba28b",
+    "batteries": "8002ef06ee5effdaac88429206cffe6a99bd5bfc",
+    "Qq": "4169ba6aae5abe976d4bebcbc72b1c5172e10cec",
+    "aesop": "81b3292c3757f0e7ba906c9ddfd36aa22f6bccd6",
+    "proofwidgets": "a4e31287812b336da4157acba693ada59c2db9f8",
+    "importGraph": "5367cb7fd6fc27cccab7924403700b02f1b04304",
+    "LeanSearchClient": "fe9ef9afdd6d2b6ac9d7923d4a9c7f3c217fb830",
+    "plausible": "b6d76426a778d5a133956ce483e1f182583dd974",
+    "Cli": "9fa0fa47ad078749f0fb4d8de1ba707bf5bdda01"
+  },
+  "main": "Growth",
+  "audit": "Inspect",
+  "count": 43,
+  "flags": [
+    "-DmaxHeartbeats=1200000"
+  ],
+  "extra": "Bridge",
+  "extraNames": [
+    "Independent.both",
+    "Independent.feasible",
+    "Independent.finiteValue",
+    "Independent.lowerW",
+    "Independent.lowerK"
+  ]
+}

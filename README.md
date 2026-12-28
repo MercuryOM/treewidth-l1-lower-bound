@@ -1,8 +1,10 @@
 # An additive recurrence for L1 distortion of graphs of bounded treewidth
 
-**MercuryOM · v0.2-preprint · Research preprint material, not peer reviewed**
+[Lean sources and verification instructions](verification-v0.3/) · Both asymptotic lower bounds, including the expander existence step, are formalized. The treewidth or excluded clique parameter grows. This does not contradict the fixed-minor GNRS conjecture.
 
-An additive recurrence gives lower bounds of order k log k for the worst L1 distortion at treewidth at most k and r log r for graphs excluding a complete minor of order r. The parameters grow. This does not refute the fixed-minor GNRS conjecture. The probabilistic and asymptotic arguments are mathematical proofs, outside the partial Lean verification.
+**MercuryOM · v0.3-lean · Research preprint material, not peer reviewed**
+
+An additive recurrence gives lower bounds of order k log k for the worst L1 distortion at treewidth at most k and r log r for graphs excluding a complete minor of order r. The parameters grow. This does not refute the fixed-minor GNRS conjecture. 
 
 - GNRS-M1 · [English paper](preprints/v0.2-preprint/M1.pdf) · [Source and reproducibility files](preprints/v0.2-preprint/M1-source.zip)
 - [SHA-256 checksums](preprints/v0.2-preprint/SHA256SUMS.txt)
@@ -34,7 +36,7 @@ Unweighted bipartite simple graphs suffice as witnesses. The parameter grows wit
 
 ## Verification
 
-This release presents a mathematical argument. The earlier Lean checks of a linear lower bound do not certify this stronger recurrence. No Lean code is included here.
+The v0.2 preprint predates the full lower-bound verification.
 
 Run `python -B check.py` with Python 3.10 or newer and NetworkX, assertions enabled. Compare the output with [checks.json](checks.json). The short test exercises the layer inequality on a finite instance. The other tests concern related constructions. These computations do not establish the asymptotic claims. Compile the paper with Tectonic.
 
