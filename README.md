@@ -1,5 +1,20 @@
 # An additive recurrence for L1 distortion of graphs of bounded treewidth
 
+**MercuryOM · v0.2-preprint · Research preprint material, not peer reviewed**
+
+An additive recurrence gives lower bounds of order k log k for the worst L1 distortion at treewidth at most k and r log r for graphs excluding a complete minor of order r. The parameters grow. This does not refute the fixed-minor GNRS conjecture. The probabilistic and asymptotic arguments are mathematical proofs, outside the partial Lean verification.
+
+- GNRS-M1 · [English paper](preprints/v0.2-preprint/M1.pdf) · [Source and reproducibility files](preprints/v0.2-preprint/M1-source.zip)
+- [SHA-256 checksums](preprints/v0.2-preprint/SHA256SUMS.txt)
+
+AI systems contributed to mathematical exploration, implementation, drafting and internal checks. All rights reserved for original work.
+
+---
+
+## Earlier materials and version history
+
+### An additive recurrence for L1 distortion of graphs of bounded treewidth
+
 **MercuryOM · v0.1 · 28 December 2026 · Preprint, not peer reviewed**
 
 [Read the four-page paper](M1.pdf) · [LaTeX source](M1.tex) · [Finite checks](check.py) · [SHA-256](SHA256SUMS)
