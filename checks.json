@@ -1,0 +1,59 @@
+{
+  "short": {
+    "V": 17,
+    "E": 30,
+    "upsets": 1432,
+    "tests": 4296
+  },
+  "strips": [
+    {
+      "V": 16,
+      "E": 28,
+      "width": 4,
+      "raw": 65536,
+      "upsets_with_caps": 800,
+      "edge_tests": 3200,
+      "pair_tests": 800
+    },
+    {
+      "V": 16,
+      "E": 20,
+      "width": 4,
+      "raw": 65536,
+      "upsets_with_caps": 5404,
+      "edge_tests": 10808,
+      "pair_tests": 5404
+    },
+    {
+      "V": 29,
+      "E": 54,
+      "width": 6,
+      "raw": 536870912,
+      "upsets_with_caps": 39628,
+      "edge_tests": 237768,
+      "pair_tests": 79256
+    }
+  ],
+  "chains": [
+    {
+      "m": 4,
+      "V": 8,
+      "upsets": 37,
+      "B": "5/2"
+    },
+    {
+      "m": 6,
+      "V": 12,
+      "upsets": 196,
+      "B": "8/3"
+    },
+    {
+      "m": 8,
+      "V": 16,
+      "upsets": 1039,
+      "B": "11/4"
+    }
+  ],
+  "geometric_union": "675/32093",
+  "symmetric_lift": 2656
+}

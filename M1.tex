@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\diam}{\operatorname{diam}}
+\title{An additive recurrence for $L_1$ distortion\\of graphs of bounded treewidth}
+\author{MercuryOM}
+\date{Preprint, 28 December 2026}
+\begin{document}
+\begin{center}{\large\bfseries An additive recurrence for $L_1$ distortion of graphs of bounded treewidth}\par\medskip MercuryOM \quad Preprint, 28 December 2026\end{center}
+\begin{abstract}
+Let $T_k$ denote the supremal $L_1$ distortion of shortest-path metrics
+of graphs of treewidth at most $k$, and let $L_p$ denote the worst
+distortion of an unweighted connected graph on at most $p$ vertices.
+We prove $T_{k+2}\ge T_k+L_p$ whenever $k\ge 2p\ge4$.
+A single cut inequality leaves a common distance budget for all edges
+of an auxiliary graph. Iteration gives lower bounds of order at least
+$k\log k$ for treewidth $k$ and $r\log r$ for graphs excluding a
+$K_r$ minor. Unweighted bipartite simple graphs suffice as witnesses.
+\end{abstract}
+
+\section{Statement and context}
+All graphs are finite, connected and undirected, with positive real
+edge lengths unless unit lengths are specified. Write $d_G$ for shortest-path
+distance. A cut metric is $|\xi(x)-\xi(y)|$ for a binary label $\xi$.
+On a finite set, nonnegative sums of cut metrics are precisely the
+$L_1$ pseudometrics. Indeed, integrate the threshold cuts of each real
+coordinate and group equal cuts. Conversely, each weighted cut is one
+coordinate. Write $c_1(G)$ for the least $C\ge1$ such that
+$d_G/C\le D\le d_G$ pointwise for such a sum $D$.
+The least value exists by closedness of the finitely generated cut cone.
+
+A tree decomposition covers every vertex and edge by bags on a tree,
+with each vertex occurring on a connected subtree. Treewidth is the
+minimum largest bag size minus one. Put
+\[
+ T_k=\sup_{\tw G\le k}c_1(G),\quad
+ L_p=\max_{\substack{|V(W)|\le p\\W\text{ simple, unit}}}c_1(W),
+ \qquad U_r=\sup_{K_r\not\preceq G}c_1(G),
+\]
+where $\preceq$ denotes the minor relation.
+\begin{theorem}\label{main}
+For integers $p\ge2$ and $k\ge2p$, one has $T_{k+2}\ge T_k+L_p$.
+\end{theorem}
+\begin{corollary}\label{growth}
+For $k\ge8$ and $p=\lfloor k/4\rfloor$,
+\[
+ T_k\ge1+\frac{p}{20}\lfloor\log_{40}(p/2)\rfloor.
+\]
+Thus $T_k=\Omega(k\log k)$ and $U_r=\Omega(r\log r)$.
+\end{corollary}
+
+The GNRS conjecture concerns finiteness of $U_r$ for each fixed $r$
+\cite{gnrs}. The recent manuscripts \cite{tw,kim} address upper bounds.
+Our arguments are independent of those upper bounds. Their conclusions
+are compatible with growth as $r$ varies.
+Recursive edge replacement and competition between endpoint distance
+and internal demands occur in \cite[Section 5]{csw}. For the passage
+from prescribed heights to ordinary distortion we use the two-apex
+argument in \cite{davis}, in the setting of constrained embeddings
+studied in \cite{lp}. Our recurrence uses a separate inequality for
+each auxiliary edge, all applied to the same sum of layer metrics.
+
+\section{Forcing height differences}
+For an integer-valued 1-Lipschitz function $h$ on a unit graph $Y$,
+a height representation of distortion at most $C$ consists of weights
+$w_\xi\ge0$ on binary labels with
+\[
+ D(x,y)=\sum_\xi w_\xi|\xi(x)-\xi(y)|,\qquad
+ d_Y/C\le D\le d_Y,\quad
+ \sum_\xi w_\xi(\xi(x)-\xi(y))=h(x)-h(y).
+\]
+On each edge of height difference one every positive-weight label is
+nondecreasing in the direction of increase, by equality in the triangle
+inequality.
+
+\begin{lemma}\label{force}
+If $\tw Y\le k$ and $C>T_{k+2}$, then $Y,h$ admit such a representation.
+\end{lemma}
+\begin{proof}
+Take an integer $B>\diam Y+\max|h|$. Add vertices $s,t$ and edges of
+lengths $2B$ for $st$, $B+h(x)$ for $sx$, and $B-h(x)$ for $xt$.
+Call this graph $P$. Both new vertices may be added to every bag.
+Distances within $Y$ are unchanged since each spoke exceeds $\diam Y$.
+Extending the height by $-B,B$ shows that every spoke and $st$ realizes
+its length and every $s,x,t$ path is shortest.
+
+Among cut sums $d_P/C\le D\le d_P$, let $\theta$ be the maximum
+of $D(s,t)/(2B)$. The feasible set is nonempty and compact.
+If $\theta=1$, flip labels so that $\xi(s)=0$. Equality along every
+$s,x,t$ gives $D(s,x)=B+h(x)$, which yields the required height
+differences on restriction.
+
+Suppose $\theta<1$. Attach to each edge other than $st$ a fresh
+scaled copy of $P$, identifying the copy's anchor $st$ with that edge.
+Repeat on the new copies to form $d$ levels, counting the root.
+Each copy stays isometric because the shared edge realizes the distance
+in both pieces. Joining bags containing its ends preserves the width bound.
+Take a cut sum of distortion at most $C$ in nonexpanding normalization
+on this graph. Each leaf anchor has ratio at most $\theta$.
+If all nonanchor edges of a copy have ratios at most $b\le1$,
+its anchor has ratio at most $b$ by a two-spoke path. Dividing the
+restricted cut sum by $b>0$ now gives a feasible metric on that copy,
+so the anchor ratio is at most $b\theta$. Induction bounds the root
+ratio by $\theta^d$, contradicting the lower bound $1/C$ for large $d$.
+\end{proof}
+
+\section{One auxiliary graph at every layer}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $k\ge2$, $T_k$ is unchanged if we use only unit bipartite simple graphs.
+Indeed, discard loops and redundant parallel edges, approximate all lengths
+by rationals within relative error $\eta<1$, then scale to even integers
+and subdivide into unit paths. The old distances before scaling change
+by factors in $[1-\eta,1+\eta]$, so the original distortion is at most
+$(1+\eta)/(1-\eta)$ times the new one. All old vertices have the same
+colour. A chain of bags containing one fixed endpoint and successive
+pairs on the path, attached at the far end to an old bag containing both
+endpoints, keeps width at most $\max\{2,k\}$. Let $\eta$ tend to zero.
+
+Fix nontrivial unit simple graphs $X,W$ with $\tw X\le k$ and $|V(W)|\le p$.
+Write $\delta=\diam W$ and choose an integer $N>2\delta$.
+For each edge $uv$ of $X$, delete the edge and insert the following
+piece, sharing only its endpoints with the rest of the graph.
+Layer $A_i$, $0\le i\le N$, has one vertex $x_i$ per $x\in V(W)$.
+Identify all of $A_0$ with $u$ and all of $A_N$ with $v$.
+For every $xy=e\in E(W)$ and $0\le i<N$ insert a vertex $z_{i,e}$
+adjacent to the distinct members of $\{x_i,y_i,x_{i+1},y_{i+1}\}$.
+All edges have length one. Give layer vertices height zero and the
+new vertices height one. Write $Y$ for the resulting graph.
+
+The time coordinates $2i$ and $2i+1$ show that traversing a piece costs
+at least $2N$, attained by following any fixed incident edge name.
+Thus on old vertices $d_Y=2N d_X$. For $\delta\le i\le N-\delta$,
+\[
+ d_Y(x_i,y_i)=2d_W(x,y).
+\]
+A shortest path in $W$ lifts at cost two per step. A competing path
+reaching an old endpoint already pays $2\delta$, and otherwise each
+two steps project to at most one step in $W$.
+Attach the chain of bags $\{u\}\cup A_i\cup A_{i+1}$ in decreasing
+order of $i$ to an old bag containing $u,v$. Give each $z_{i,e}$
+a leaf bag with its neighbours on the corresponding chain bag.
+The added bags have size at most $\max\{2p+1,5\}\le k+1$.
+
+Assume $T_{k+2}$ finite and apply Lemma~\ref{force} for $C>T_{k+2}$.
+Fix one piece, one auxiliary edge $xy=e$, and a positive-weight label.
+Put $a_i=(\xi(x_i)+\xi(y_i))/2$, $r_i=|\xi(x_i)-\xi(y_i)|$ and
+$t_i=a_i+r_i/2$. Since $\xi(z_{i,e})\ge\max(t_i,t_{i+1})$,
+\[
+ 2\xi(z_{i,e})-a_i-a_{i+1}
+ \ge |t_{i+1}-t_i|+(r_i+r_{i+1})/2.
+\]
+Here $r_0=r_N=0$ and the endpoint values of $t$ are the labels at $u,v$.
+Summing over time and integrating over labels gives
+\begin{equation}\label{budget}
+ D(u,v)+\sum_{i=1}^{N-1} D(x_i,y_i)\le 2N.
+\end{equation}
+Indeed, the weighted left side of the preceding pointwise inequality
+equals two per time step by the prescribed height differences.
+
+On $W$ take the single cut sum
+$D^*(x,y)=\sum_{i=\delta}^{N-\delta}D(x_i,y_i)$.
+It dominates $2(N-2\delta+1)d_W/C$, while every edge costs at most
+$2N-D(u,v)$ by \eqref{budget}. The latter bound extends along paths.
+By the definition of distortion,
+\[
+ D(u,v)\le 2N-2(N-2\delta+1)c_1(W)/C.
+\]
+The same upper bound holds on every old edge. Restricting $D$ to $X$
+gives the lower bound $2N d_X/C$. Comparing once more yields
+\[
+ C\ge c_1(X)+\left(1-\frac{2\delta-1}{N}\right)c_1(W).
+\]
+Let $N$ grow, take the two independent suprema, then let $C$ decrease
+to $T_{k+2}$. If $T_{k+2}$ is infinite the claim is immediate.
+\end{proof}
+
+\section{A logarithmic gain}
+\begin{proof}[Proof of Corollary~\ref{growth}]
+On $p$ vertices take 20 independent uniform permutations, keeping
+all $20p$ directed arcs with multiplicity. Fix a set of $s\le p/2$
+vertices. For any $18s$ specified outgoing positions, the probability
+that all their images stay in the set is at most $(s/p)^{18s}$,
+by sampling without replacement within each permutation.
+The probability of such a set of size $s$ with at most $2s$ outgoing
+arcs leaving it is therefore at most
+\[
+ \binom ps\binom{20s}{2s}(s/p)^{18s}
+ \le [2700(s/p)^{17}]^s\le(2700/2^{17})^s .
+\]
+The sum over positive $s$ is less than one. Fix an outcome with no
+such set. Forget directions, loops and multiplicities to get a
+connected unit simple graph $W$ of maximum degree at most 40.
+
+Retain the original arcs for counting. Each cut with smaller side $s$
+is crossed by at least $4s$ arcs since the incoming and outgoing counts
+agree. Therefore every cut sum $D$ satisfies
+\[
+ \frac4p\sum_{\{x,y\}}D(x,y)\le\sum_{xy\text{ arc}}D(x,y).
+\]
+Put $j=\lfloor\log_{40}(p/2)\rfloor$. For $j>0$ each vertex has fewer
+than $40^j\le p/2$ vertices at distance less than $j$, including itself.
+At least $p^2/4$ unordered pairs are at distance at least $j$.
+For $d_W\le D\le C d_W$ the displayed inequality gives $pj\le20pC$.
+Hence $L_p\ge j/20$, also true for $j=0$.
+
+Starting at $k-2p\ge2p$, apply Theorem~\ref{main} $p$ times with this
+same $p$. Since $T_{k-2p}\ge1$, the explicit bound follows.
+Treewidth is minor-monotone (contracting an edge merges two intersecting
+bag subtrees), and $\tw K_r=r-1$ by the Helly property for subtrees.
+Thus $U_r\ge T_{r-2}$. By the subdivision argument, every threshold
+strictly below either stated lower bound has a finite unweighted
+bipartite simple witness in the corresponding class.
+\end{proof}
+
+\paragraph{Scope.}
+Each application increases the width budget by two. The recurrence
+does not give unbounded distortion for a fixed excluded minor.
+It does not establish optimal growth.
+
+\paragraph{Research and verification.}
+MercuryOM directed the research and participated in verification.
+AI systems contributed substantially to the constructions, arguments,
+internal checks and writing. This manuscript presents a mathematical
+argument. The earlier Lean verification of a linear lower bound does
+not certify the superlinear recurrence. No external review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{gnrs} A. Gupta, I. Newman, Y. Rabinovich and A. Sinclair.
+\href{https://doi.org/10.1007/s00493-004-0015-x}{Cuts, trees and
+$\ell_1$-embeddings of graphs}. Combinatorica, 2004.
+\bibitem{tw} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/L1-Embeddings-of-Graphs-of-Bounded-Treewidth-September-23-2026}{$L_1$ embeddings of graphs of bounded treewidth}.
+Preprint, 2026.
+\bibitem{kim} A. Kim.
+\href{https://hexagonmath.org/2612.09501v3}{The GNRS conjecture via prescribed heights}.
+Hexagon 2612.09501v3, 2026.
+\bibitem{csw} C. Chekuri, F. B. Shepherd and C. Weibel.
+\href{https://arxiv.org/abs/1008.2136}{Flow-cut gaps for integer and fractional multiflows}.
+arXiv:1008.2136.
+\bibitem{davis} C. Davis and OpenAI Codex project.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/48b559bee5dd63fb15b33a7148a3f3f7514284ab/results/gnrs-edge-sums/two-apices.md}{Two-apex reduction for edge sums}.
+Repository note, commit 48b559bee, 2026.
+\bibitem{lp} J. R. Lee and D. E. Poore.
+\href{https://doi.org/10.1145/2462356.2492436}{On the 2-sum embedding conjecture}.
+SoCG, 2013.
+\end{thebibliography}
+\end{document}
+
+
